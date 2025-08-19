@@ -1,44 +1,40 @@
 import styles from './categories.styles.module.scss'
-
-
+import CategoryItem from './components/category-item/categoryItem.component'
 
 function App() {
     const categories = [
-    {
-      id: 1,
-      title: 'Hats',
-    },
-    {
-      id: 2,
-      title: 'Jackets',
-    },
-    {
-      id: 3,
-      title: 'Sneakers',
-    },
-    {
-      id: 4,
-      title: 'Womens',
-    },
-    {
-      id: 5,
-      title: 'Mens',
-    },
-  ];
+  {
+    "id": 1,
+    "title": "hats",
+    "imageUrl": "https://i.ibb.co/cvpntL1/hats.png"
+  },
+  {
+    "id": 2,
+    "title": "jackets",
+    "imageUrl": "https://i.ibb.co/px2tCc3/jackets.png"
+  },
+  {
+    "id": 3,
+    "title": "sneakers",
+    "imageUrl": "https://i.ibb.co/0jqHpnp/sneakers.png"
+  },
+  {
+    "id": 4,
+    "title": "womens",
+    "imageUrl": "https://i.ibb.co/GCCdy8t/womens.png"
+  },
+  {
+    "id": 5,
+    "title": "mens",
+    "imageUrl": "https://i.ibb.co/R70vBrQ/men.png"
+  }
+]
 
   return (
     <>
    <div className={styles.categoriesContainer}>
     {categories.map((category) => (
-      <div className={styles.categoryContainer} key={category.id}>
-        <div className={styles.backgroundImage}>
-          <img src="https://images.unsplash.com/photo-1523275335684-37898b6c077c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="" />
-        </div>
-        <div className={styles.categoryBodyContainer}>
-          <h2>{category.title}</h2>
-          <p>Shop now</p>
-        </div>
-    </div>
+      <CategoryItem key={category.id} category={category} />
     ))}
 
    </div>
