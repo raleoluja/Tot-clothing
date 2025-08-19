@@ -1,5 +1,4 @@
-import styles from './categories.styles.module.scss'
-import CategoryItem from './components/category-item/categoryItem.component'
+import Directory from './components/directory/directory.component'
 
 function App() {
     const categories = [
@@ -32,12 +31,7 @@ function App() {
 
   return (
     <>
-   <div className={styles.categoriesContainer}>
-    {categories.map((category) => (
-      <CategoryItem key={category.id} category={category} />
-    ))}
-
-   </div>
+      <Directory categories={categories} />
     </>
   )
 }
